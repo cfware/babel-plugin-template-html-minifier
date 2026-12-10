@@ -128,6 +128,26 @@ A list of module names or import paths where tags are imported from.  The values
 the arrays refers to the export names, not the import names.  `null` refers to the
 default export.
 
+Use `"*"` as a fallback module key to match named exports from any module,
+including relative wrapper modules. Aliased imports still match their exported
+name. An explicitly configured module takes precedence, including an empty
+array that disables matching for that module.
+
+```json
+{
+  "modules": {
+    "*": ["html", {"name": "css", "encapsulation": "style"}],
+    "unwanted-module": []
+  }
+}
+```
+
+This opt-in also matches local or global tags named `html` and `css`, even when
+shadowed inside a function. Only enable it when all such tags have compatible
+semantics. Without `"*"`, matching remains binding-based. A default import is
+matched only when `null` is explicitly configured; renaming an unrelated export
+to `html` does not make it match the wildcard `html` export.
+
 ### `failOnError`
 
 Determines whether an error should be thrown when minification failed. defaults to true.
